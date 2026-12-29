@@ -30,10 +30,20 @@
         <p>Réalisations réseaux et systèmes issues de ma formation et de mon expérience professionnelle.</p>
       </div>
 
+      <!-- FILTRES -->
+      <div class="project-filters">
+        <button class="filter-btn active" data-filter="all">Tous</button>
+        <button class="filter-btn" data-filter="reseau">Réseaux</button>
+        <button class="filter-btn" data-filter="systeme">Systèmes</button>
+        <button class="filter-btn" data-filter="virt">Virtualisation</button>
+        <button class="filter-btn" data-filter="monitor">Supervision</button>
+        <button class="filter-btn" data-filter="secu">Sécurité</button>
+      </div>
+
       <div class="projects-grid">
 
         <!-- 1. GNS3 -->
-        <article class="project-card reveal">
+        <article class="project-card reveal" data-category="reseau">
           <a href="assets/docs/Lab_Reseau_GNS3.pdf" target="_blank" class="project-thumb">
             <img src="assets/images/projects/gns3.jpg" alt="Topologie réseau GNS3">
           </a>
@@ -44,7 +54,7 @@
         </article>
 
         <!-- 2. Windows Server -->
-        <article class="project-card reveal">
+        <article class="project-card reveal" data-category="systeme">
           <a href="assets/docs/Projet_Windows_Server.pdf" target="_blank" class="project-thumb">
             <img src="assets/images/projects/windows-server.jpg" alt="Windows Server & Active Directory">
           </a>
@@ -55,7 +65,7 @@
         </article>
 
         <!-- 3. Proxmox -->
-        <article class="project-card reveal">
+        <article class="project-card reveal" data-category="virt">
           <a href="assets/docs/Projet_Proxmox.pdf" target="_blank" class="project-thumb">
             <img src="assets/images/projects/proxmox.jpg" alt="Architecture virtualisée Proxmox">
           </a>
@@ -66,7 +76,7 @@
         </article>
 
         <!-- 4. Zabbix & Grafana -->
-        <article class="project-card reveal">
+        <article class="project-card reveal" data-category="monitor">
           <a href="#" class="project-thumb">
             <img src="assets/images/projects/zabbix.jpg" alt="Supervision Zabbix & Grafana">
           </a>
@@ -77,19 +87,25 @@
         </article>
 
         <!-- 5. FortiGate Essentials -->
-        <article class="project-card reveal">
+        <article class="project-card reveal" data-category="secu">
           <a href="assets/docs/Lab_Fortigate_Essentials.pdf" target="_blank" class="project-thumb">
             <img src="assets/images/projects/fortigate.jpg" alt="FortiGate Essentials — Firewall & HA">
           </a>
           <div class="project-body">
             <h3><span class="project-ico">🛡️</span> FortiGate Essentials</h3>
-            <p>Installation VM, configuration d'interfaces, règles de sécurité, NAT et haute disponibilité (HA).</p>
+            <p>Installation VM, interfaces, règles de sécurité, NAT et haute disponibilité (HA).</p>
           </div>
         </article>
 
       </div>
     </div>
   </section>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="lightbox">
+    <button class="lightbox-close" aria-label="Fermer">✕</button>
+    <img src="" alt="">
+  </div>
 
   <footer>
     <p>© 2026 Ilyas Elarj — Marrakech ·

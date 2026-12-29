@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mon-site-propre.darkmohamedxd1.workers.dev/sitemap.xml
