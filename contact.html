@@ -25,16 +25,34 @@
     <div class="container">
       <div class="contact-box reveal">
         <h2>Contactez-moi</h2>
-        <p>Une question, un projet réseau ou système ? Écrivez-moi.</p>
-        <form class="contact-form">
-          <input type="email" placeholder="votre@email.com" required>
-          <button type="submit">Envoyer</button>
+        <p>Une question, un projet réseau ou système ? Écrivez-moi directement.</p>
+
+        <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="28d09410-cbc4-451c-a8c0-60c3a3e91ee2">
+          <input type="hidden" name="subject" value="Nouveau message depuis votre site">
+          <input type="hidden" name="from_name" value="Site Ilyas Elarj">
+
+          <input type="text" name="name" placeholder="Votre nom" required>
+          <input type="email" name="email" placeholder="votre@email.com" required>
+          <textarea name="message" placeholder="Votre message..." rows="4" required></textarea>
+          <button type="submit">Envoyer le message</button>
         </form>
+
+        <div style="margin-top:2rem;color:var(--muted);font-size:.95rem;">
+          <p>📧 <a href="mailto:elarjilyass197@gmail.com" style="color:var(--accent);">elarjilyass197@gmail.com</a></p>
+          <p style="margin-top:.5rem;">💼 <a href="https://www.linkedin.com/in/ilyas-elarj" target="_blank" rel="noopener" style="color:var(--accent);">LinkedIn</a></p>
+        </div>
       </div>
     </div>
   </section>
 
-  <footer><p>© 2026 Ilyas Elarj — Marrakech</p></footer>
+  <footer>
+    <p>© 2026 Ilyas Elarj — Marrakech ·
+      <a href="mailto:elarjilyass197@gmail.com">Email</a> ·
+      <a href="https://www.linkedin.com/in/ilyas-elarj" target="_blank" rel="noopener">LinkedIn</a>
+    </p>
+  </footer>
+
   <script src="js/main.js"></script>
 </body>
 </html>
