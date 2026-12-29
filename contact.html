@@ -15,6 +15,7 @@
         <a href="about.html">À propos</a>
         <a href="competences.html">Compétences</a>
         <a href="projects.html">Projets & Labs</a>
+        <a href="terminal.html">Terminal</a>
         <a href="contact.html" class="active">Contact</a>
       </div>
       <button id="themeToggle" class="nav-cta" style="background:var(--surface);color:var(--text);border:1px solid var(--border);">🌓</button>
@@ -25,45 +26,26 @@
   <section class="contact-section">
     <div class="container">
       <div class="contact-wrapper">
-
-        <!-- COLONNE GAUCHE : Texte + Infos -->
         <div class="contact-info reveal">
           <span class="contact-kicker">— PRENONS CONTACT</span>
           <h1>Travailons <span class="grad">ensemble</span></h1>
-          <p class="contact-lead">
-            Vous avez un projet réseau ou système en tête ? Besoin d'une assistance IT ou d'une infrastructure fiable et sécurisée ? N'hésitez pas à me contacter.
-          </p>
+          <p class="contact-lead">Vous avez un projet réseau ou système en tête ? Besoin d'une assistance IT ou d'une infrastructure fiable et sécurisée ? N'hésitez pas à me contacter.</p>
 
           <div class="contact-details">
-            <!-- Email -->
             <div class="contact-item">
               <div class="contact-icon">✉️</div>
-              <div>
-                <span class="contact-label">Email</span>
-                <a href="mailto:elarjilyass197@gmail.com" class="contact-value">elarjilyass197@gmail.com</a>
-              </div>
+              <div><span class="contact-label">Email</span><a href="mailto:elarjilyass197@gmail.com" class="contact-value">elarjilyass197@gmail.com</a></div>
             </div>
-
-            <!-- Localisation -->
             <div class="contact-item">
               <div class="contact-icon">📍</div>
-              <div>
-                <span class="contact-label">Localisation</span>
-                <span class="contact-value">Marrakech, Maroc / À distance</span>
-              </div>
+              <div><span class="contact-label">Localisation</span><span class="contact-value">Marrakech, Maroc / À distance</span></div>
             </div>
-
-            <!-- Téléphone -->
             <div class="contact-item">
               <div class="contact-icon">📞</div>
-              <div>
-                <span class="contact-label">Téléphone</span>
-                <a href="tel:0774599626" class="contact-value">07 74 59 96 26</a>
-              </div>
+              <div><span class="contact-label">Téléphone</span><a href="tel:0774599626" class="contact-value">07 74 59 96 26</a></div>
             </div>
           </div>
 
-          <!-- Réseaux -->
           <div class="contact-socials">
             <span class="contact-label">Me suivre</span>
             <div class="social-links">
@@ -74,44 +56,46 @@
           </div>
         </div>
 
-        <!-- COLONNE DROITE : Carte Formulaire -->
         <div class="contact-card reveal">
           <h2>Envoyer un message</h2>
-
           <form class="modern-form" action="https://api.web3forms.com/submit" method="POST">
             <input type="hidden" name="access_key" value="28d09410-cbc4-451c-a8c0-60c3a3e91ee2">
             <input type="hidden" name="from_name" value="Site Ilyas Elarj">
-
-            <!-- Nom + Email sur 2 colonnes -->
             <div class="form-row">
-              <div class="form-group">
-                <label for="name">Votre nom</label>
-                <input type="text" id="name" name="name" placeholder="Ilyas Elarj" required>
-              </div>
-              <div class="form-group">
-                <label for="email">Adresse email</label>
-                <input type="email" id="email" name="email" placeholder="votre@email.com" required>
-              </div>
+              <div class="form-group"><label for="name">Votre nom</label><input type="text" id="name" name="name" placeholder="Ilyas Elarj" required></div>
+              <div class="form-group"><label for="email">Adresse email</label><input type="email" id="email" name="email" placeholder="votre@email.com" required></div>
             </div>
-
-            <!-- Sujet -->
-            <div class="form-group">
-              <label for="subject">Sujet</label>
-              <input type="text" id="subject" name="subject" placeholder="Demande d'information / Projet réseau..." required>
-            </div>
-
-            <!-- Message -->
-            <div class="form-group">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" rows="5" placeholder="Parlez-moi de votre projet ou de votre besoin..." required></textarea>
-            </div>
-
-            <button type="submit" class="submit-btn">
-              <span>✈️</span> Envoyer le message
-            </button>
+            <div class="form-group"><label for="subject">Sujet</label><input type="text" id="subject" name="subject" placeholder="Demande d'information / Projet réseau..." required></div>
+            <div class="form-group"><label for="message">Message</label><textarea id="message" name="message" rows="5" placeholder="Parlez-moi de votre projet ou de votre besoin..." required></textarea></div>
+            <button type="submit" class="submit-btn"><span>✈️</span> Envoyer le message</button>
           </form>
         </div>
+      </div>
+    </div>
+  </section>
 
+  <section class="map-section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Ma <span class="grad">Localisation</span></h2>
+        <p>Basé à Marrakech — disponible pour des missions locales ou à distance.</p>
+      </div>
+
+      <div class="map-wrapper reveal">
+        <iframe
+          src="https://www.openstreetmap.org/export/embed.html?bbox=-8.1500%2C31.5800%2C-7.9000%2C31.7000&layer=mapnik&marker=31.6295%2C-7.9811"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Carte de Marrakech — Localisation d'Ilyas Elarj">
+        </iframe>
+
+        <div class="map-caption">
+          <span class="map-pin">📍</span>
+          <div>
+            <strong>Marrakech, Maroc</strong>
+            <span>Disponible à distance (Remote) · Mobilité locale</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -122,7 +106,6 @@
       <a href="https://www.linkedin.com/in/ilyas-elarj" target="_blank" rel="noopener">LinkedIn</a>
     </p>
   </footer>
-
   <script src="js/main.js"></script>
 </body>
 </html>
