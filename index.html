@@ -28,7 +28,7 @@
     </div>
   </nav>
 
-  <!-- HERO ANIMÉ -->
+  <!-- HERO ANIMÉ + TYPEWRITER -->
   <header class="hero hero-animated">
     <div class="hero-bg-grid"></div>
     <div class="hero-glow"></div>
@@ -87,7 +87,106 @@
     </div>
   </section>
 
-  <!-- TERMINAL INTERACTIF -->
+  <!-- STATS -->
+  <section id="stats" style="background:var(--surface);">
+    <div class="container">
+      <div class="section-title"><h2>En chiffres</h2><p>Quelques repères.</p></div>
+      <div class="stats">
+        <div><div class="stat-num">100%</div><div class="stat-label">Sécurité & fiabilité</div></div>
+        <div><div class="stat-num">24/7</div><div class="stat-label">Disponibilité visée</div></div>
+        <div><div class="stat-num">📍</div><div class="stat-label">Marrakech</div></div>
+        <div><div class="stat-num">∞</div><div class="stat-label">Apprentissage continu</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION CONTACT (isolée sur la page d'accueil) -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="contact-wrapper">
+
+        <div class="contact-info reveal">
+          <span class="contact-kicker">— PRENONS CONTACT</span>
+          <h1>Travailons <span class="grad">ensemble</span></h1>
+          <p class="contact-lead">
+            Vous avez un projet réseau ou système en tête ? Besoin d'une assistance IT ou d'une infrastructure fiable et sécurisée ? N'hésitez pas à me contacter.
+          </p>
+
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-icon">✉️</div>
+              <div>
+                <span class="contact-label">Email</span>
+                <a href="mailto:elarjilyass197@gmail.com" class="contact-value">elarjilyass197@gmail.com</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">📍</div>
+              <div>
+                <span class="contact-label">Localisation</span>
+                <span class="contact-value">Marrakech, Maroc / À distance</span>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">📞</div>
+              <div>
+                <span class="contact-label">Téléphone</span>
+                <a href="tel:0774599626" class="contact-value">07 74 59 96 26</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-socials">
+            <span class="contact-label">Me suivre</span>
+            <div class="social-links">
+              <a href="https://www.linkedin.com/in/ilyas-elarj" target="_blank" rel="noopener" title="LinkedIn" class="social-btn">in</a>
+              <a href="mailto:elarjilyass197@gmail.com" title="Email" class="social-btn">✉</a>
+              <a href="tel:0774599626" title="Téléphone" class="social-btn">☎</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card reveal">
+          <h2>Envoyer un message</h2>
+
+          <form class="modern-form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="28d09410-cbc4-451c-a8c0-60c3a3e91ee2">
+            <input type="hidden" name="from_name" value="Site Ilyas Elarj">
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Votre nom</label>
+                <input type="text" id="name" name="name" placeholder="Ilyas Elarj" required>
+              </div>
+              <div class="form-group">
+                <label for="email">Adresse email</label>
+                <input type="email" id="email" name="email" placeholder="votre@email.com" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Sujet</label>
+              <input type="text" id="subject" name="subject" placeholder="Demande d'information / Projet réseau..." required>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Parlez-moi de votre projet ou de votre besoin..." required></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">
+              <span>✈️</span> Envoyer le message
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION TERMINAL INTERACTIF (isolée après Contact) -->
   <section id="terminal" class="terminal-section">
     <div class="container">
       <div class="section-title">
@@ -116,19 +215,6 @@
           <button class="term-cmd" data-cmd="contact">contact</button>
           <button class="term-cmd" data-cmd="clear">clear</button>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- STATS -->
-  <section id="stats" style="background:var(--surface);">
-    <div class="container">
-      <div class="section-title"><h2>En chiffres</h2><p>Quelques repères.</p></div>
-      <div class="stats">
-        <div><div class="stat-num">100%</div><div class="stat-label">Sécurité & fiabilité</div></div>
-        <div><div class="stat-num">24/7</div><div class="stat-label">Disponibilité visée</div></div>
-        <div><div class="stat-num">📍</div><div class="stat-label">Marrakech</div></div>
-        <div><div class="stat-num">∞</div><div class="stat-label">Apprentissage continu</div></div>
       </div>
     </div>
   </section>
