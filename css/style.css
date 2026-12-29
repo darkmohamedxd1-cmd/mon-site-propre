@@ -786,3 +786,86 @@ footer a { color: var(--accent); }
 @media (max-width: 600px) {
   .form-row { grid-template-columns: 1fr; }
 }
+
+
+/* =========================================================
+   PAGE TECHNOLOGIES & SOLUTIONS — LOGOS RÉELS
+   ========================================================= */
+.tech-section {
+  padding-top: 8rem;
+  padding-bottom: 5rem;
+  background: #080D19;
+}
+
+.tech-group { margin-bottom: 3rem; }
+
+.tech-group-title {
+  display: flex; align-items: center; gap: 0.7rem;
+  font-size: 1.2rem; font-weight: 700; color: var(--text);
+  margin-bottom: 1.2rem; padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(0, 140, 255, 0.2);
+}
+.tech-group-title span { font-size: 1.4rem; }
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+}
+
+.tech-card {
+  position: relative;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 14px;
+  padding: 1.3rem;
+  text-align: center;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.tech-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 140, 255, 0.55);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 20px rgba(0, 140, 255, 0.2);
+}
+
+.tech-logo {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 0.8rem;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(0, 140, 255, 0.08);
+  border: 1px solid rgba(0, 140, 255, 0.25);
+  object-fit: contain;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tech-card:hover .tech-logo {
+  transform: scale(1.08);
+  box-shadow: 0 0 18px rgba(0, 140, 255, 0.5);
+}
+
+.tech-card h4 {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.35rem;
+}
+
+.tech-card p {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .tech-grid { grid-template-columns: repeat(2, 1fr); }
+  .tech-card { padding: 1rem; }
+  .tech-logo { width: 46px; height: 46px; padding: 8px; }
+  .tech-card h4 { font-size: 0.88rem; }
+  .tech-card p { font-size: 0.72rem; }
+}
