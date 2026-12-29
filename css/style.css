@@ -284,39 +284,42 @@ section { padding: 5rem 1.5rem; }
 .skill-cyan .badge-item   { background: rgba(6,182,212,.08); border-color: rgba(6,182,212,.25); }
 
 /* =========================================================
-   GALERIE PROJETS & LABS (Style avec images)
+  /* =========================================================
+   GALERIE PROJETS & LABS (Cartes réduites & proportionnées)
    ========================================================= */
-.projects-section {
-  padding-top: 8rem;
-  padding-bottom: 4rem;
-}
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
-  gap: 2rem;
-  margin-top: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
 }
-.project-card {
-  display: flex;
-  flex-direction: column;
-  background: transparent;
-  border-radius: 14px;
-  transition: transform 0.3s ease;
-}
-.project-card:hover {
-  transform: translateY(-5px);
-}
+
 .project-thumb {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 10;
-  border-radius: 14px;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--border);
   background: var(--surface);
-  box-shadow: 0 12px 30px rgba(0,0,0,.45);
+  box-shadow: 0 8px 20px rgba(0,0,0,.4);
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
+
+.project-body {
+  padding: .7rem .1rem 0;
+}
+
+.project-body h3 {
+  font-size: 0.95rem;
+  margin-bottom: .2rem;
+}
+
+.project-body p {
+  font-size: 0.82rem;
+}
+
 .project-card:hover .project-thumb {
   border-color: rgba(59,130,246,.55);
   box-shadow: 0 16px 40px rgba(0,0,0,.55), 0 0 24px rgba(59,130,246,.18);
