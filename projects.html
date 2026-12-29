@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projets — Ilyas Elarj</title>
+  <title>Projets & Labs — Ilyas Elarj</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -13,7 +13,8 @@
       <div class="nav-links" id="navLinks">
         <a href="index.html">Accueil</a>
         <a href="about.html">À propos</a>
-        <a href="projects.html" class="active">Projets</a>
+        <a href="competences.html">Compétences</a>
+        <a href="projects.html" class="active">Projets & Labs</a>
         <a href="contact.html">Contact</a>
       </div>
       <button id="themeToggle" class="nav-cta" style="background:var(--surface);color:var(--text);border:1px solid var(--border);">🌓</button>
@@ -24,14 +25,53 @@
   <section style="padding-top:9rem;">
     <div class="container">
       <div class="section-title">
-        <h2>Projets & expériences</h2>
-        <p>Une sélection de réalisations en réseaux et systèmes.</p>
+        <h2>Projets & Labs</h2>
+        <p>Réalisations réseaux et systèmes issues de ma formation et de mes expériences.</p>
       </div>
+
       <div class="grid">
-        <div class="card reveal"><div class="card-icon">🌐</div><h3>Réseau d'entreprise</h3><p>Conception et configuration d'un réseau local avec VLAN, routage et Wi-Fi sécurisé.</p></div>
-        <div class="card reveal"><div class="card-icon">🖥️</div><h3>Serveur Windows</h3><p>Installation d'un serveur Windows Server avec Active Directory et partages de fichiers.</p></div>
-        <div class="card reveal"><div class="card-icon">🔒</div><h3>VPN & firewall</h3><p>Mise en place d'un accès VPN sécurisé et d'un firewall pour protéger le réseau.</p></div>
-        <div class="card reveal"><div class="card-icon">☁️</div><h3>Virtualisation</h3><p>Déploiement de machines virtuelles pour des services internes et sauvegardes.</p></div>
+        <!-- Projet 1 : Réseau GNS3 -->
+        <div class="card reveal doc-card">
+          <div class="card-icon">🌐</div>
+          <h3>Réseau d'entreprise (GNS3)</h3>
+          <p>Topologie réseau complète avec routeurs et switches Cisco : VLAN, adressage IP, routage et DHCP.</p>
+          <div class="doc-actions">
+            <a href="assets/docs/Lab_Reseau_GNS3.pdf" target="_blank" class="btn-ghost btn-sm">👁️ Aperçu</a>
+            <a href="assets/docs/Lab_Reseau_GNS3.pdf" download class="btn-primary btn-sm">⬇️ PDF</a>
+          </div>
+        </div>
+
+        <!-- Projet 2 : Windows Server 2022 -->
+        <div class="card reveal doc-card">
+          <div class="card-icon">🖥️</div>
+          <h3>Windows Server 2022 & Active Directory</h3>
+          <p>Installation et configuration d'AD DS, DNS, DHCP, ADCS, WDS, FSRM, partages SMB et permissions NTFS/GPO.</p>
+          <div class="doc-actions">
+            <a href="assets/docs/Projet_Windows_Server.pdf" target="_blank" class="btn-ghost btn-sm">👁️ Aperçu</a>
+            <a href="assets/docs/Projet_Windows_Server.pdf" download class="btn-primary btn-sm">⬇️ PDF</a>
+          </div>
+        </div>
+
+        <!-- Projet 3 : Proxmox VE -->
+        <div class="card reveal doc-card">
+          <div class="card-icon">☁️</div>
+          <h3>Architecture virtualisée (Proxmox VE)</h3>
+          <p>Déploiement de VMs Windows/Linux, gestion des ressources, réseaux virtuels, sauvegardes et supervision Zabbix.</p>
+          <div class="doc-actions">
+            <a href="assets/docs/Projet_Proxmox.pdf" target="_blank" class="btn-ghost btn-sm">👁️ Aperçu</a>
+            <a href="assets/docs/Projet_Proxmox.pdf" download class="btn-primary btn-sm">⬇️ PDF</a>
+          </div>
+        </div>
+
+        <!-- Projet 4 : Supervision -->
+        <div class="card reveal doc-card">
+          <div class="card-icon">📈</div>
+          <h3>Supervision Zabbix & Grafana</h3>
+          <p>Mise en place d'un monitoring d'infrastructure : collecte de métriques, alertes et tableaux de bord.</p>
+          <div class="doc-actions">
+            <a href="#" class="btn-ghost btn-sm">🔜 Bientôt</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
