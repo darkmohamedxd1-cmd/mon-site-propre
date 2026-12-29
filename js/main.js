@@ -125,3 +125,150 @@ if (lightbox) {
     if (e.key === 'Escape') lightbox.classList.remove('open');
   });
 }
+
+
+
+/* =========================================================
+   TERMINAL INTERACTIF
+   ========================================================= */
+const terminalBody = document.getElementById('terminalBody');
+const termToggle = document.getElementById('termToggle');
+
+if (terminalBody) {
+  const commands = {
+    whoami: [
+      { out: 'Ilyas Elarj — Technicien Réseaux & Systèmes', cls: 'term-info' },
+      { out: '📍 Marrakech, Maroc · Disponible à distance', cls: 'term-out' },
+    ],
+    ping: [
+      { out: 'PING ilyas-elarj.dev (10.0.0.1): 56 data bytes', cls: 'term-out' },
+      { out: '64 bytes from 10.0.0.1: icmp_seq=1 ttl=64 time=12ms', cls: 'term-ok' },
+      { out: '64 bytes from 10.0.0.1: icmp_seq=2 ttl=64 time=11ms', cls: 'term-ok' },
+      { out: '64 bytes from 10.0.0.1: icmp_seq=3 ttl=64 time=13ms', cls: 'term-ok' },
+      { out: '3 packets transmitted, 3 received, 0% packet loss', cls: 'term-info' },
+    ],
+    ssh: [
+      { out: 'Connecting to admin@marrakech-lab...', cls: 'term-out' },
+      { out: "Welcome to Ilyas's Network Lab", cls: 'term-info' },
+      { out: 'Last login: Mon Dec 29 10:42:11 2026 from 192.168.1.10', cls: 'term-out' },
+    ],
+    showip: [
+      { out: 'Interface   IP-Address      Status   Protocol', cls: 'term-out' },
+      { out: 'Gi0/0       192.168.1.1     up       up', cls: 'term-ok' },
+      { out: 'Gi0/1       10.0.0.1        up       up', cls: 'term-ok' },
+      { out: 'Gi0/2       172.16.0.1      up       up', cls: 'term-ok' },
+    ],
+    systemctl: [
+      { out: '● network.service - Network Manager', cls: 'term-info' },
+      { out: '   Loaded: loaded (/lib/systemd/system/network.service)', cls: 'term-out' },
+      { out: '   Active: active (running) since Mon 2026-12-29 08:00:00', cls: 'term-ok' },
+    ],
+    skills: [
+      { out: '• Cisco (Routage, Commutation, VLAN)', cls: 'term-info' },
+      { out: '• Windows Server 2022 / Active Directory', cls: 'term-info' },
+      { out: '• Linux (Debian/Ubuntu) & Services', cls: 'term-info' },
+      { out: '• Proxmox VE / VMware ESXi', cls: 'term-info' },
+      { out: '• Zabbix & Grafana (Monitoring)', cls: 'term-info' },
+      { out: '• FortiGate / pfSense (Firewall)', cls: 'term-info' },
+    ],
+    contact: [
+      { out: '📧 elarjilyass197@gmail.com', cls: 'term-ok' },
+      { out: '🔗 linkedin.com/in/ilyas-elarj', cls: 'term-ok' },
+      { out: '📞 0774599626', cls: 'term-out' },
+    ],
+    help: [
+      { out: 'Commandes disponibles :', cls: 'term-info' },
+      { out: '  whoami   — Qui suis-je', cls: 'term-out' },
+      { out: '  ping     — Test de latence', cls: 'term-out' },
+      { out: '  ssh      — Connexion au lab', cls: 'term-out' },
+      { out: '  showip   — Interfaces réseau', cls: 'term-out' },
+      { out: '  systemctl— Statut d’un service', cls: 'term-out' },
+      { out: '  skills   — Compétences', cls: 'term-out' },
+      { out: '  contact  — Coordonnées', cls: 'term-out' },
+      { out: '  clear    — Nettoyer le terminal', cls: 'term-out' },
+    ],
+  };
+
+  const promptText = 'ilyas@marrakech-lab:~$ ';
+  let isPaused = false;
+
+  function appendLine(html, cls = '') {
+    const div = document.createElement('div');
+    div.className = 'term-line ' + cls;
+    div.innerHTML = html;
+    terminalBody.appendChild(div);
+    terminalBody.scrollTop = terminalBody.scrollHeight;
+  }
+
+  function printCommand(cmdName) {
+    appendLine(`<span class="term-prompt">${promptText}</span><span class="term-cmd-text">${cmdName}</span>`);
+  }
+
+  function printOutputs(cmdName) {
+    const outputs = commands[cmdName] || [{ out: `Command not found: ${cmdName}`, cls: 'term-warn' }];
+    outputs.forEach(o => appendLine(`<span class="${o.cls}">${o.out}</span>`));
+  }
+
+  function runCommand(cmdName) {
+    if (cmdName === 'clear') {
+      terminalBody.innerHTML = '';
+      return;
+    }
+    printCommand(cmdName);
+    printOutputs(cmdName);
+    appendPrompt();
+  }
+
+  function appendPrompt() {
+    appendLine(`<span class="term-prompt">${promptText}</span><span class="term-cursor"></span>`);
+  }
+
+  // Auto-play séquentiel
+  const autoSequence = ['whoami', 'ping', 'showip', 'skills', 'contact'];
+  let autoIndex = 0;
+
+  function playNext() {
+    if (isPaused) return;
+    if (autoIndex >= autoSequence.length) {
+      autoIndex = 0;
+      terminalBody.innerHTML = '';
+    }
+    const cmd = autoSequence[autoIndex++];
+    printCommand(cmd);
+    printOutputs(cmd);
+    appendPrompt();
+    setTimeout(playNext, 4200);
+  }
+
+  // Boutons interactifs
+  document.querySelectorAll('.term-cmd').forEach(btn => {
+    btn.addEventListener('click', () => {
+      isPaused = true;
+      if (termToggle) termToggle.textContent = '▶';
+      terminalBody.innerHTML = '';
+      runCommand(btn.dataset.cmd);
+    });
+  });
+
+  // Pause / Reprendre
+  if (termToggle) {
+    termToggle.addEventListener('click', () => {
+      isPaused = !isPaused;
+      termToggle.textContent = isPaused ? '▶' : '⏸';
+      if (!isPaused) playNext();
+    });
+  }
+
+  // Démarrage au scroll
+  const termObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting && !isPaused) {
+        terminalBody.innerHTML = '';
+        autoIndex = 0;
+        playNext();
+        termObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.3 });
+  termObserver.observe(terminalBody);
+}
