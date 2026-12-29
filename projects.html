@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projets & Labs — Ilyas Elarj</title>
+  <meta name="description" content="Projets techniques et labs réseaux/systèmes d'Ilyas Elarj : GNS3, Windows Server 2022, Proxmox VE, Zabbix & Grafana.">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -22,56 +23,87 @@
     </div>
   </nav>
 
-  <section style="padding-top:9rem;">
+  <section class="projects-section">
     <div class="container">
       <div class="section-title">
-        <h2>Projets & Labs</h2>
-        <p>Réalisations réseaux et systèmes issues de ma formation et de mes expériences.</p>
+        <h2>Projets <span class="grad">& Labs</span></h2>
+        <p>Réalisations réseaux et systèmes issues de ma formation et de mon expérience professionnelle.</p>
       </div>
 
-      <div class="grid">
+      <div class="projects-grid">
+
         <!-- Projet 1 : Réseau GNS3 -->
-        <div class="card reveal doc-card">
-          <div class="card-icon">🌐</div>
+        <article class="project-card reveal">
+          <div class="project-top">
+            <div class="project-icon">🌐</div>
+            <span class="project-category">Réseaux</span>
+          </div>
           <h3>Réseau d'entreprise (GNS3)</h3>
           <p>Topologie réseau complète avec routeurs et switches Cisco : VLAN, adressage IP, routage et DHCP.</p>
-          <div class="doc-actions">
-            <a href="assets/docs/Lab_Reseau_GNS3.pdf" target="_blank" class="btn-ghost btn-sm">👁️ Aperçu</a>
-            <a href="assets/docs/Lab_Reseau_GNS3.pdf" download class="btn-primary btn-sm">⬇️ PDF</a>
+          <div class="project-footer">
+            <div class="project-tags">
+              <span class="tag">Cisco</span>
+              <span class="tag">VLAN</span>
+              <span class="tag">DHCP</span>
+            </div>
+            <a href="assets/docs/Lab_Reseau_GNS3.pdf" target="_blank" class="project-btn">Voir le projet →</a>
           </div>
-        </div>
+        </article>
 
         <!-- Projet 2 : Windows Server 2022 -->
-        <div class="card reveal doc-card">
-          <div class="card-icon">🖥️</div>
+        <article class="project-card reveal">
+          <div class="project-top">
+            <div class="project-icon">🖥️</div>
+            <span class="project-category">Systèmes</span>
+          </div>
           <h3>Windows Server 2022 & Active Directory</h3>
           <p>Installation et configuration d'AD DS, DNS, DHCP, ADCS, WDS, FSRM, partages SMB et permissions NTFS/GPO.</p>
-          <div class="doc-actions">
-            <a href="assets/docs/Projet_Windows_Server.pdf" target="_blank" class="btn-ghost btn-sm">👁️ Aperçu</a>
-            <a href="assets/docs/Projet_Windows_Server.pdf" download class="btn-primary btn-sm">⬇️ PDF</a>
+          <div class="project-footer">
+            <div class="project-tags">
+              <span class="tag">Windows Server</span>
+              <span class="tag">Active Directory</span>
+              <span class="tag">GPO</span>
+            </div>
+            <a href="assets/docs/Projet_Windows_Server.pdf" target="_blank" class="project-btn">Voir le projet →</a>
           </div>
-        </div>
+        </article>
 
         <!-- Projet 3 : Proxmox VE -->
-        <div class="card reveal doc-card">
-          <div class="card-icon">☁️</div>
+        <article class="project-card reveal">
+          <div class="project-top">
+            <div class="project-icon">☁️</div>
+            <span class="project-category">Virtualisation</span>
+          </div>
           <h3>Architecture virtualisée (Proxmox VE)</h3>
           <p>Déploiement de VMs Windows/Linux, gestion des ressources, réseaux virtuels, sauvegardes et supervision Zabbix.</p>
-          <div class="doc-actions">
-            <a href="assets/docs/Projet_Proxmox.pdf" target="_blank" class="btn-ghost btn-sm">👁️ Aperçu</a>
-            <a href="assets/docs/Projet_Proxmox.pdf" download class="btn-primary btn-sm">⬇️ PDF</a>
+          <div class="project-footer">
+            <div class="project-tags">
+              <span class="tag">Proxmox</span>
+              <span class="tag">VM</span>
+              <span class="tag">Zabbix</span>
+            </div>
+            <a href="assets/docs/Projet_Proxmox.pdf" target="_blank" class="project-btn">Voir le projet →</a>
           </div>
-        </div>
+        </article>
 
         <!-- Projet 4 : Supervision -->
-        <div class="card reveal doc-card">
-          <div class="card-icon">📈</div>
+        <article class="project-card reveal">
+          <div class="project-top">
+            <div class="project-icon">📈</div>
+            <span class="project-category">Supervision</span>
+          </div>
           <h3>Supervision Zabbix & Grafana</h3>
           <p>Mise en place d'un monitoring d'infrastructure : collecte de métriques, alertes et tableaux de bord.</p>
-          <div class="doc-actions">
-            <a href="#" class="btn-ghost btn-sm">🔜 Bientôt</a>
+          <div class="project-footer">
+            <div class="project-tags">
+              <span class="tag">Zabbix</span>
+              <span class="tag">Grafana</span>
+              <span class="tag">Monitoring</span>
+            </div>
+            <a href="#" class="project-btn">Voir le projet →</a>
           </div>
-        </div>
+        </article>
+
       </div>
     </div>
   </section>
