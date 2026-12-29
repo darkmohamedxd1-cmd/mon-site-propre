@@ -133,7 +133,7 @@ footer a { color: var(--accent); }
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
 .reveal.visible { opacity: 1; transform: none; }
 
-/* === Nouveau Profil Hero (Photo + Intro côte à côte) === */
+/* === Profil Hero === */
 .profile-hero {
   display: flex;
   align-items: center;
@@ -180,7 +180,7 @@ footer a { color: var(--accent); }
   line-height: 1.6;
 }
 
-/* === Bannière CV en bas (Harmonieuse) === */
+/* === Bannière CV === */
 .cv-banner {
   display: flex;
   align-items: center;
