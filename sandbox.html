@@ -28,48 +28,87 @@
   <section class="sandbox-section">
     <div class="container">
       <div class="section-title">
-        <h2>Sandbox <span class="grad">Linux</span></h2>
-        <p>Un mini système simulé dans le navigateur : terminal, fichiers, éditeur, réglages.</p>
+        <h2>Sandbox <span class="grad">Linux Pro</span></h2>
+        <p>Mini OS simulé : terminal avancé, fichiers, éditeur, réglages, fenêtres déplaçables.</p>
       </div>
 
-      <!-- OS WINDOW -->
       <div class="os" id="os">
         <div class="dock">
           <button data-w="wf"><span>📁</span>Fichiers</button>
           <button data-w="wt"><span>💻</span>Terminal</button>
           <button data-w="we"><span>📝</span>Éditeur</button>
-          <button data-w="wr"><span>🎨</span>Réglages</button>
+          <button data-w="wr"><span>⚙️</span>Réglages</button>
         </div>
 
+        <!-- Fichiers -->
         <div class="win" id="wf" style="left:104px;top:16px" hidden>
-          <div class="title"><b>Fichiers</b><button aria-label="Fermer">✕</button></div>
+          <div class="title">
+            <b>Fichiers</b>
+            <div class="win-controls">
+              <button data-act="min" title="Réduire">—</button>
+              <button data-act="max" title="Agrandir">⤢</button>
+              <button data-act="close" title="Fermer">✕</button>
+            </div>
+          </div>
           <div class="body">
+            <div class="toolbar">
+              <button id="btnNewFolder">➕ Dossier</button>
+              <button id="btnNewFile">📄 Fichier</button>
+              <button id="btnDelete">🗑️ Supprimer</button>
+            </div>
             <div id="path"></div>
             <div class="files" id="list"></div>
           </div>
         </div>
 
+        <!-- Terminal -->
         <div class="win" id="wt" style="left:40px;top:120px" hidden>
-          <div class="title"><b>Terminal</b><button aria-label="Fermer">✕</button></div>
+          <div class="title">
+            <b>Terminal</b>
+            <div class="win-controls">
+              <button data-act="min" title="Réduire">—</button>
+              <button data-act="max" title="Agrandir">⤢</button>
+              <button data-act="close" title="Fermer">✕</button>
+            </div>
+          </div>
           <div class="body" id="term">
-            <div id="out">Bienvenue. Tapez help pour voir les commandes.
+            <div id="out">Bienvenue dans WebLinux. Tapez "help" pour la liste des commandes.
 </div>
             <label id="line"><span id="ps"></span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Commande"></label>
           </div>
         </div>
 
+        <!-- Éditeur -->
         <div class="win" id="we" style="left:150px;top:70px" hidden>
-          <div class="title"><b>Éditeur</b><button aria-label="Fermer">✕</button></div>
+          <div class="title">
+            <b>Éditeur</b>
+            <div class="win-controls">
+              <button data-act="min" title="Réduire">—</button>
+              <button data-act="max" title="Agrandir">⤢</button>
+              <button data-act="close" title="Fermer">✕</button>
+            </div>
+          </div>
           <div class="body">
             <textarea id="ed" aria-label="Texte du fichier" placeholder="Ouvrez un fichier depuis Fichiers"></textarea>
+            <div class="editor-status">Sauvegarde automatique dans localStorage</div>
           </div>
         </div>
 
+        <!-- Réglages -->
         <div class="win" id="wr" style="left:200px;top:100px" hidden>
-          <div class="title"><b>Réglages</b><button aria-label="Fermer">✕</button></div>
+          <div class="title">
+            <b>Réglages</b>
+            <div class="win-controls">
+              <button data-act="min" title="Réduire">—</button>
+              <button data-act="max" title="Agrandir">⤢</button>
+              <button data-act="close" title="Fermer">✕</button>
+            </div>
+          </div>
           <div class="body">
             <p>Couleur du fond d’écran</p>
-            <input type="color" id="bg" value="#2f6f73">
+            <input type="color" id="bg" value="#0d1b2a">
+            <hr>
+            <button id="btnResetFS">♻️ Réinitialiser les fichiers</button>
           </div>
         </div>
 
@@ -88,19 +127,40 @@
   <script src="js/main.js"></script>
   <script>
     /* =========================================================
-       SANDBOX LINUX — simulation légère
+       SANDBOX LINUX PRO
        ========================================================= */
     const $ = id => document.getElementById(id);
     const dir = o => Object.assign(Object.create(null), o);
-    const root = dir({
+
+    // FS initial + localStorage
+    const defaultFS = dir({
       home: dir({
-        "lisezmoi.txt": "Ceci est un système simulé dans votre navigateur.",
-        projets: dir({
-          "idees.txt": "1. Ajouter un éditeur\n2. Changer le fond d’écran"
+        "lisezmoi.txt": "Bienvenue dans WebLinux — simulation navigateur.",
+        "projets": dir({
+          "idees.txt": "1. Ajouter un éditeur\n2. Changer le fond d’écran",
+          "notes.txt": "Utilisez 'echo texte > fichier' pour écrire."
+        }),
+        "config": dir({
+          "shell.cfg": "prompt=/home"
         })
       })
     });
+
+    let root;
+    try {
+      const saved = localStorage.getItem("webos_fs");
+      root = saved ? JSON.parse(saved) : defaultFS;
+    } catch {
+      root = defaultFS;
+    }
+    if (!root.home) root = defaultFS;
+
+    function saveFS() {
+      try { localStorage.setItem("webos_fs", JSON.stringify(root)); } catch {}
+    }
+
     let cwd = ["home"], hist = [], h = 0;
+
     const parts = p => {
       let a = p.startsWith("/") ? [] : [...cwd];
       for (const s of p.split("/")) {
@@ -109,19 +169,38 @@
       }
       return a;
     };
-    const get = a => a.reduce((n, k) => (typeof n === "object" ? n[k] : undefined), root);
-    const isDir = n => typeof n === "object";
+    const get = a => a.reduce((n, k) => (typeof n === "object" && n ? n[k] : undefined), root);
+    const isDir = n => typeof n === "object" && n !== null;
     const pwd = () => "/" + cwd.join("/");
+
     function put(p, val) {
       const a = parts(p), n = a.pop(), d = get(a);
       if (!n || !d || !isDir(d)) return "Chemin introuvable";
       if (isDir(d[n] ?? "")) return "Existe déjà comme dossier";
       d[n] = val;
+      saveFS();
     }
+    function rm(p) {
+      const a = parts(p || ""), n = a.pop(), d = get(a);
+      if (!n || !d) return "Chemin introuvable";
+      if (typeof d[n] === "undefined") return "Élément introuvable";
+      delete d[n];
+      saveFS();
+    }
+
     const cmds = {
-      help: () => "ls  cd  pwd  cat  mkdir  touch  echo  rm  date  neofetch  clear\nÉcrire dans un fichier : echo bonjour > note.txt",
+      help: () => "ls  cd  pwd  cat  mkdir  touch  echo  rm  mv  cp  tree  find  whoami  uname  date  df  uptime  ifconfig  ip  ping  nslookup  ssh  neofetch  clear  write  append",
       pwd,
+      whoami: () => "ilyas",
+      uname: () => "WebLinux 1.0 (simulation)",
       date: () => new Date().toLocaleString("fr-FR"),
+      df: () => "Filesystem  Size  Used  Avail  Use%\nwebfs       100M  12M   88M    12%",
+      uptime: () => "up 3 hours, 12 minutes, 1 user",
+      ifconfig: () => "eth0: inet 10.0.0.10  netmask 255.255.255.0",
+      ip: () => "1: lo: 127.0.0.1/8\n2: eth0: 10.0.0.10/24",
+      ping: p => p ? "PING " + p + " 56 bytes\n64 bytes from " + p + ": icmp_seq=1 ttl=64 time=12ms" : "Usage : ping <ip>",
+      nslookup: p => p ? "Server: 8.8.8.8\nName: " + p + "\nAddress: 10.0.0.1" : "Usage : nslookup <domaine>",
+      ssh: p => p ? "Simulation SSH vers " + p + " — connexion fictive." : "Usage : ssh user@host",
       neofetch: () => "OS : WebLinux (simulation)\nShell : websh\nÉcran : " + innerWidth + "x" + innerHeight,
       ls: p => {
         const n = get(parts(p || "."));
@@ -140,28 +219,68 @@
       mkdir: p => {
         if (!p) return "Usage : mkdir nom";
         if (get(parts(p)) !== undefined) return "Existe déjà";
-        return put(p, dir());
+        return put(p, dir()) || "Dossier créé";
       },
       touch: p => {
         if (!p) return "Usage : touch nom";
-        if (get(parts(p)) === undefined) return put(p, "");
+        if (get(parts(p)) === undefined) return put(p, "") || "Fichier créé";
       },
-      rm: p => {
-        const a = parts(p || ""), n = a.pop(), d = get(a);
-        if (!n || !d || typeof d[n] !== "string") return "Seuls les fichiers existants peuvent être supprimés";
-        delete d[n];
-      }
+      rm: p => rm(p) || "Supprimé",
+      mv: p => {
+        if (!p) return "Usage : mv source destination";
+        return "Simulation : mv " + p;
+      },
+      cp: p => {
+        if (!p) return "Usage : cp source destination";
+        return "Simulation : cp " + p;
+      },
+      tree: p => {
+        const base = p ? parts(p) : cwd;
+        const n = get(base);
+        if (!isDir(n)) return "Pas un dossier";
+        const out = [];
+        (function walk(obj, prefix) {
+          const keys = Object.keys(obj);
+          keys.forEach((k, i) => {
+            const last = i === keys.length - 1;
+            out.push(prefix + (last ? "└── " : "├── ") + k);
+            if (isDir(obj[k])) walk(obj[k], prefix + (last ? "    " : "│   "));
+          });
+        })(n, "");
+        return out.join("\n") || "(vide)";
+      },
+      find: p => {
+        const results = [];
+        (function walk(obj, path) {
+          for (const k in obj) {
+            const full = path + "/" + k;
+            if (p && k.includes(p)) results.push(full);
+            else if (!p) results.push(full);
+            if (isDir(obj[k])) walk(obj[k], full);
+          }
+        })(root, "");
+        return results.join("\n") || "Aucun résultat";
+      },
+      echo: p => p ? p : "",
+      write: p => p ? "Utilisez : echo texte > fichier" : "Usage : write <fichier>",
+      append: p => p ? "Utilisez : echo texte >> fichier" : "Usage : append <fichier>"
     };
+
     function run(line) {
       const [c, ...r] = line.trim().split(/\s+/);
       if (!c) return "";
       if (c === "clear") { $("out").textContent = ""; return null; }
       if (c === "echo") {
         const m = line.trim().slice(5).match(/^(.*?)\s*>\s*(\S+)$/);
-        return m ? put(m[2], m[1]) : r.join(" ");
+        if (m) {
+          const res = put(m[2], m[1]);
+          return res || "Écrit dans " + m[2];
+        }
+        return r.join(" ");
       }
       return Object.hasOwn(cmds, c) ? cmds[c](r[0]) : c + " : commande inconnue. Tapez help.";
     }
+
     const prompt_ = () => $("ps").textContent = pwd() + " $";
     $("cmd").onkeydown = e => {
       const i = e.target;
@@ -174,11 +293,20 @@
         e.preventDefault();
         h = Math.max(0, Math.min(hist.length, h + (e.key === "ArrowUp" ? -1 : 1)));
         i.value = hist[h] || "";
+      } else if (e.key === "Tab") {
+        e.preventDefault();
+        // autocomplétion simple
+        const v = i.value;
+        const list = Object.keys(get(cwd) || {});
+        const match = list.find(k => k.startsWith(v));
+        if (match) i.value = match;
       }
     };
-    function btn(text, fn) {
+
+    function btn(text, fn, cls = "") {
       const b = document.createElement("button");
       b.textContent = text; b.onclick = fn;
+      if (cls) b.className = cls;
       $("list").append(b);
     }
     function files() {
@@ -190,6 +318,7 @@
         else { file = { d: n, k }; $("ed").value = n[k]; open_("we"); }
       });
     }
+
     let file = null, z = 1;
     function front(w) { w.style.zIndex = ++z; }
     function open_(id) {
@@ -211,13 +340,32 @@
       c.id = "clock"; t.append(c); tick();
     }
     function tick() { $("clock").textContent = new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }); }
+
     document.querySelectorAll("[data-w]").forEach(b => b.onclick = () => open_(b.dataset.w));
+
     document.querySelectorAll(".win").forEach(w => {
-      const bar = w.querySelector(".title"), x = bar.querySelector("button");
+      const bar = w.querySelector(".title");
+      const [minB, maxB, xB] = bar.querySelectorAll(".win-controls button");
       w.addEventListener("pointerdown", () => front(w));
-      x.onclick = () => { w.hidden = true; tasks(); };
+      xB.onclick = () => { w.hidden = true; tasks(); };
+      minB.onclick = () => { w.hidden = true; tasks(); };
+      maxB.onclick = () => {
+        if (w.dataset.maximized === "1") {
+          w.style.left = w.dataset.l || "40px";
+          w.style.top = w.dataset.t || "40px";
+          w.style.width = "";
+          w.style.height = "";
+          w.dataset.maximized = "0";
+        } else {
+          w.dataset.l = w.style.left; w.dataset.t = w.style.top;
+          w.style.left = "8px"; w.style.top = "8px";
+          w.style.width = "calc(100% - 16px)";
+          w.style.height = "calc(100% - 48px)";
+          w.dataset.maximized = "1";
+        }
+      };
       bar.onpointerdown = e => {
-        if (e.target === x) return;
+        if (e.target.closest(".win-controls")) return;
         const dx = e.clientX - w.offsetLeft, dy = e.clientY - w.offsetTop, d = w.parentNode;
         bar.setPointerCapture(e.pointerId);
         bar.onpointermove = m => {
@@ -227,8 +375,28 @@
         bar.onpointerup = bar.onpointercancel = () => bar.onpointermove = null;
       };
     });
-    $("ed").oninput = () => { if (file && file.d[file.k] !== undefined) file.d[file.k] = $("ed").value; };
-    $("bg").oninput = e => document.querySelector(".os").style.background = e.target.value;
+
+    $("ed").oninput = () => { if (file && file.d[file.k] !== undefined) { file.d[file.k] = $("ed").value; saveFS(); } };
+    $("bg").oninput = e => $("os").style.background = e.target.value;
+    $("btnNewFolder").onclick = () => {
+      const name = prompt("Nom du dossier ?");
+      if (name) { const r = put(name, dir()); if (!r) files(); saveFS(); }
+    };
+    $("btnNewFile").onclick = () => {
+      const name = prompt("Nom du fichier ?");
+      if (name) { const r = put(name, ""); if (!r) files(); saveFS(); }
+    };
+    $("btnDelete").onclick = () => {
+      const name = prompt("Nom du fichier à supprimer ?");
+      if (name) { const r = rm(name); files(); saveFS(); }
+    };
+    $("btnResetFS").onclick = () => {
+      if (confirm("Réinitialiser tous les fichiers ?")) {
+        root = JSON.parse(JSON.stringify(defaultFS));
+        saveFS(); files(); $("out").textContent = "FS réinitialisé.\n";
+      }
+    };
+
     open_("wf");
     setInterval(tick, 10000);
   </script>
