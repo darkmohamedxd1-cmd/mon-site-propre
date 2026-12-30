@@ -176,3 +176,32 @@ body.fun-zone {
   color: #02040A;
   box-shadow: 0 0 18px rgba(0, 163, 255, 0.5);
 }
+
+
+.fz-input {
+  width: 100%;
+  margin: 0.4rem 0;
+  padding: 0.5rem 0.7rem;
+  background: #02040A;
+  border: 1px solid var(--fz-border);
+  border-radius: 6px;
+  color: var(--fz-text);
+  font-family: inherit;
+  font-size: 0.8rem;
+  outline: none;
+}
+.fz-input:focus { border-color: var(--fz-cyan); box-shadow: 0 0 10px rgba(0,240,255,.25); }
+
+.fz-out {
+  margin-top: 0.7rem;
+  color: var(--fz-muted);
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+}
+
+.fz-result {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+}
+.fz-result.ok { color: var(--fz-ok); }
+.fz-result.err { color: var(--fz-danger); }
