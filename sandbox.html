@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Sandbox — Ilyas Elarj</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="logo"><span class="logo-dot"></span> Ilyas Elarj</a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Accueil</a>
+        <a href="about.html">À propos</a>
+        <a href="competences.html">Compétences</a>
+        <a href="projects.html">Projets & Labs</a>
+        <a href="technologies.html">Technologies</a>
+        <a href="terminal.html">Terminal</a>
+        <a href="sandbox.html" class="active">Sandbox</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <button id="themeToggle" class="nav-cta" style="background:var(--surface);color:var(--text);border:1px solid var(--border);">🌓</button>
+      <button class="menu-btn" id="menuBtn">☰</button>
+    </div>
+  </nav>
+
+  <section class="sandbox-section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Sandbox <span class="grad">Linux</span></h2>
+        <p>Un mini système simulé dans le navigateur : terminal, fichiers, éditeur, réglages.</p>
+      </div>
+
+      <!-- OS WINDOW -->
+      <div class="os" id="os">
+        <div class="dock">
+          <button data-w="wf"><span>📁</span>Fichiers</button>
+          <button data-w="wt"><span>💻</span>Terminal</button>
+          <button data-w="we"><span>📝</span>Éditeur</button>
+          <button data-w="wr"><span>🎨</span>Réglages</button>
+        </div>
+
+        <div class="win" id="wf" style="left:104px;top:16px" hidden>
+          <div class="title"><b>Fichiers</b><button aria-label="Fermer">✕</button></div>
+          <div class="body">
+            <div id="path"></div>
+            <div class="files" id="list"></div>
+          </div>
+        </div>
+
+        <div class="win" id="wt" style="left:40px;top:120px" hidden>
+          <div class="title"><b>Terminal</b><button aria-label="Fermer">✕</button></div>
+          <div class="body" id="term">
+            <div id="out">Bienvenue. Tapez help pour voir les commandes.
+</div>
+            <label id="line"><span id="ps"></span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Commande"></label>
+          </div>
+        </div>
+
+        <div class="win" id="we" style="left:150px;top:70px" hidden>
+          <div class="title"><b>Éditeur</b><button aria-label="Fermer">✕</button></div>
+          <div class="body">
+            <textarea id="ed" aria-label="Texte du fichier" placeholder="Ouvrez un fichier depuis Fichiers"></textarea>
+          </div>
+        </div>
+
+        <div class="win" id="wr" style="left:200px;top:100px" hidden>
+          <div class="title"><b>Réglages</b><button aria-label="Fermer">✕</button></div>
+          <div class="body">
+            <p>Couleur du fond d’écran</p>
+            <input type="color" id="bg" value="#2f6f73">
+          </div>
+        </div>
+
+        <div id="tasks"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Ilyas Elarj — Marrakech ·
+      <a href="mailto:elarjilyass197@gmail.com">Email</a> ·
+      <a href="https://www.linkedin.com/in/ilyas-elarj" target="_blank" rel="noopener">LinkedIn</a>
+    </p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    /* =========================================================
+       SANDBOX LINUX — simulation légère
+       ========================================================= */
+    const $ = id => document.getElementById(id);
+    const dir = o => Object.assign(Object.create(null), o);
+    const root = dir({
+      home: dir({
+        "lisezmoi.txt": "Ceci est un système simulé dans votre navigateur.",
+        projets: dir({
+          "idees.txt": "1. Ajouter un éditeur\n2. Changer le fond d’écran"
+        })
+      })
+    });
+    let cwd = ["home"], hist = [], h = 0;
+    const parts = p => {
+      let a = p.startsWith("/") ? [] : [...cwd];
+      for (const s of p.split("/")) {
+        if (s === "..") a.pop();
+        else if (s && s !== ".") a.push(s);
+      }
+      return a;
+    };
+    const get = a => a.reduce((n, k) => (typeof n === "object" ? n[k] : undefined), root);
+    const isDir = n => typeof n === "object";
+    const pwd = () => "/" + cwd.join("/");
+    function put(p, val) {
+      const a = parts(p), n = a.pop(), d = get(a);
+      if (!n || !d || !isDir(d)) return "Chemin introuvable";
+      if (isDir(d[n] ?? "")) return "Existe déjà comme dossier";
+      d[n] = val;
+    }
+    const cmds = {
+      help: () => "ls  cd  pwd  cat  mkdir  touch  echo  rm  date  neofetch  clear\nÉcrire dans un fichier : echo bonjour > note.txt",
+      pwd,
+      date: () => new Date().toLocaleString("fr-FR"),
+      neofetch: () => "OS : WebLinux (simulation)\nShell : websh\nÉcran : " + innerWidth + "x" + innerHeight,
+      ls: p => {
+        const n = get(parts(p || "."));
+        if (n === undefined) return "Introuvable";
+        return isDir(n) ? Object.keys(n).map(k => isDir(n[k]) ? k + "/" : k).join("  ") : p;
+      },
+      cd: p => {
+        const a = parts(p || "/home"), n = get(a);
+        if (n === undefined || !isDir(n)) return "Dossier introuvable";
+        cwd = a;
+      },
+      cat: p => {
+        const n = p ? get(parts(p)) : undefined;
+        return typeof n === "string" ? n : "Fichier introuvable";
+      },
+      mkdir: p => {
+        if (!p) return "Usage : mkdir nom";
+        if (get(parts(p)) !== undefined) return "Existe déjà";
+        return put(p, dir());
+      },
+      touch: p => {
+        if (!p) return "Usage : touch nom";
+        if (get(parts(p)) === undefined) return put(p, "");
+      },
+      rm: p => {
+        const a = parts(p || ""), n = a.pop(), d = get(a);
+        if (!n || !d || typeof d[n] !== "string") return "Seuls les fichiers existants peuvent être supprimés";
+        delete d[n];
+      }
+    };
+    function run(line) {
+      const [c, ...r] = line.trim().split(/\s+/);
+      if (!c) return "";
+      if (c === "clear") { $("out").textContent = ""; return null; }
+      if (c === "echo") {
+        const m = line.trim().slice(5).match(/^(.*?)\s*>\s*(\S+)$/);
+        return m ? put(m[2], m[1]) : r.join(" ");
+      }
+      return Object.hasOwn(cmds, c) ? cmds[c](r[0]) : c + " : commande inconnue. Tapez help.";
+    }
+    const prompt_ = () => $("ps").textContent = pwd() + " $";
+    $("cmd").onkeydown = e => {
+      const i = e.target;
+      if (e.key === "Enter") {
+        const v = i.value, p = $("ps").textContent, res = run(v);
+        if (res !== null) $("out").textContent += p + " " + v + "\n" + (res ? res + "\n" : "");
+        if (v) hist.push(v);
+        h = hist.length; i.value = ""; prompt_(); $("term").scrollTop = 1e9;
+      } else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+        e.preventDefault();
+        h = Math.max(0, Math.min(hist.length, h + (e.key === "ArrowUp" ? -1 : 1)));
+        i.value = hist[h] || "";
+      }
+    };
+    function btn(text, fn) {
+      const b = document.createElement("button");
+      b.textContent = text; b.onclick = fn;
+      $("list").append(b);
+    }
+    function files() {
+      $("path").textContent = pwd(); $("list").textContent = "";
+      if (cwd.length) btn("⬆ Dossier parent", () => { cwd.pop(); files(); });
+      const n = get(cwd);
+      for (const k in n) btn((isDir(n[k]) ? "📁 " : "📄 ") + k, () => {
+        if (isDir(n[k])) { cwd.push(k); files(); }
+        else { file = { d: n, k }; $("ed").value = n[k]; open_("we"); }
+      });
+    }
+    let file = null, z = 1;
+    function front(w) { w.style.zIndex = ++z; }
+    function open_(id) {
+      const w = $(id); w.hidden = false; front(w);
+      if (id === "wf") files();
+      if (id === "wt") prompt_();
+      tasks();
+    }
+    function tasks() {
+      const t = $("tasks"); t.textContent = "";
+      document.querySelectorAll(".win").forEach(w => {
+        if (w.hidden) return;
+        const b = document.createElement("button");
+        b.textContent = w.querySelector("b").textContent;
+        b.onclick = () => front(w);
+        t.append(b);
+      });
+      const c = document.createElement("span");
+      c.id = "clock"; t.append(c); tick();
+    }
+    function tick() { $("clock").textContent = new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }); }
+    document.querySelectorAll("[data-w]").forEach(b => b.onclick = () => open_(b.dataset.w));
+    document.querySelectorAll(".win").forEach(w => {
+      const bar = w.querySelector(".title"), x = bar.querySelector("button");
+      w.addEventListener("pointerdown", () => front(w));
+      x.onclick = () => { w.hidden = true; tasks(); };
+      bar.onpointerdown = e => {
+        if (e.target === x) return;
+        const dx = e.clientX - w.offsetLeft, dy = e.clientY - w.offsetTop, d = w.parentNode;
+        bar.setPointerCapture(e.pointerId);
+        bar.onpointermove = m => {
+          w.style.left = Math.max(0, Math.min(d.clientWidth - w.offsetWidth, m.clientX - dx)) + "px";
+          w.style.top = Math.max(0, Math.min(d.clientHeight - 80, m.clientY - dy)) + "px";
+        };
+        bar.onpointerup = bar.onpointercancel = () => bar.onpointermove = null;
+      };
+    });
+    $("ed").oninput = () => { if (file && file.d[file.k] !== undefined) file.d[file.k] = $("ed").value; };
+    $("bg").oninput = e => document.querySelector(".os").style.background = e.target.value;
+    open_("wf");
+    setInterval(tick, 10000);
+  </script>
+</body>
+</html>

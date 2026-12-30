@@ -930,3 +930,143 @@ footer a { color: var(--accent); }
   .tech-card h4 { font-size: 0.88rem; }
   .tech-card p { font-size: 0.72rem; }
 }
+
+
+/* =========================================================
+   SANDBOX LINUX — mini OS simulé
+   ========================================================= */
+.sandbox-section {
+  padding-top: 8rem;
+  padding-bottom: 5rem;
+}
+
+.os {
+  position: relative;
+  height: 540px;
+  overflow: hidden;
+  background: #0d1b2a;
+  border: 1px solid rgba(0, 140, 255, 0.35);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 30px rgba(0, 140, 255, 0.18);
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.dock {
+  position: absolute;
+  left: 8px; top: 8px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.dock button {
+  width: 88px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(0, 140, 255, 0.3);
+  color: #fff;
+  border-radius: 10px;
+  padding: 6px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.dock button:hover {
+  background: rgba(0, 140, 255, 0.25);
+  transform: translateY(-2px);
+}
+.dock span { display: block; font-size: 1.5rem; }
+
+.win {
+  position: absolute;
+  width: min(480px, calc(100% - 16px));
+  height: 340px;
+  background: #0f172a;
+  border: 1px solid rgba(0, 140, 255, 0.35);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+.title {
+  display: flex; justify-content: space-between; align-items: center;
+  cursor: move; touch-action: none; user-select: none;
+  background: #0b1220;
+  padding: 4px 4px 4px 12px;
+  color: #e2e8f0;
+  border-bottom: 1px solid rgba(0, 140, 255, 0.2);
+}
+.title button {
+  background: none; border: none; color: #e2e8f0;
+  padding: 0 10px; cursor: pointer; font-size: 1rem;
+}
+.body {
+  height: calc(100% - 40px);
+  overflow: auto;
+  padding: 12px;
+  background: #0f172a;
+  color: #cbd5e1;
+}
+#term {
+  background: #050912;
+  color: #d9ecea;
+  font: 14px/1.6 ui-monospace, monospace;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+#line { display: flex; gap: 8px; color: #008CFF; }
+#cmd {
+  flex: 1; min-width: 0;
+  background: none; border: 0;
+  color: #d9ecea; font: inherit; outline: none;
+}
+.files { display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; }
+.files button {
+  background: rgba(0, 140, 255, 0.12);
+  border: 1px solid rgba(0, 140, 255, 0.3);
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.files button:hover { background: rgba(0, 140, 255, 0.3); }
+
+#ed {
+  width: 100%; height: 100%;
+  resize: none; border: 0;
+  background: #0f172a; color: #e2e8f0;
+  font: 14px/1.6 ui-monospace, monospace;
+  outline: none;
+}
+
+#tasks {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  display: flex; gap: 6px; padding: 6px;
+  background: #0b1220;
+  border-top: 1px solid rgba(0, 140, 255, 0.2);
+  z-index: 9999;
+}
+#tasks button {
+  background: rgba(0, 140, 255, 0.15);
+  border: 1px solid rgba(0, 140, 255, 0.3);
+  color: #e2e8f0;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+#tasks button:hover { background: rgba(0, 140, 255, 0.35); }
+#clock {
+  margin-left: auto;
+  align-self: center;
+  color: #94a3b8;
+  font-size: 0.8rem;
+  font-family: monospace;
+}
+
+[hidden] { display: none !important; }
+
+@media (max-width: 768px) {
+  .os { height: 480px; }
+  .dock { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+  .dock button { width: auto; font-size: 0.7rem; }
+  .win { width: calc(100% - 16px); height: 300px; }
+}
