@@ -1293,3 +1293,231 @@ footer a { color: var(--accent); }
   from { transform: scale(1); }
   to { transform: scale(1.04); }
 }
+
+/* =========================================================
+   SANDBOX LINUX PRO — PLEIN ÉCRAN
+   ========================================================= */
+body.sandbox-page {
+  overflow: hidden; /* empêche le scroll global */
+}
+
+.sandbox-full {
+  padding: 0;
+  margin: 0;
+  height: 100vh;
+  width: 100%;
+}
+
+.os-full {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  background: #0d1b2a;
+  overflow: hidden;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  color: #e2e8f0;
+}
+
+/* Top bar */
+.os-topbar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 36px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 12px;
+  background: rgba(11, 18, 32, 0.95);
+  border-bottom: 1px solid rgba(0, 140, 255, 0.25);
+  z-index: 20;
+}
+.os-brand {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.82rem;
+  color: #008CFF;
+  font-weight: 700;
+}
+.os-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #00F0FF;
+  box-shadow: 0 0 10px #00F0FF;
+}
+.os-top-actions {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.78rem; color: #94a3b8;
+}
+.os-top-actions button {
+  background: none; border: 1px solid rgba(0,140,255,.3);
+  color: #e2e8f0; border-radius: 6px; padding: 2px 8px;
+  cursor: pointer;
+}
+.os-top-actions button:hover { background: rgba(0,140,255,.25); }
+
+/* Dock */
+.dock {
+  position: absolute;
+  left: 8px; top: 46px;
+  display: flex; flex-direction: column; gap: 10px;
+  z-index: 15;
+}
+.dock button {
+  width: 88px;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(0, 140, 255, 0.3);
+  color: #fff;
+  border-radius: 10px;
+  padding: 6px;
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.dock button:hover {
+  background: rgba(0, 140, 255, 0.25);
+  transform: translateY(-2px);
+}
+.dock span { display: block; font-size: 1.5rem; }
+
+/* Desktop area */
+.desktop {
+  position: absolute;
+  top: 36px; left: 0; right: 0; bottom: 40px;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.win {
+  position: absolute;
+  width: min(520px, calc(100% - 120px));
+  height: 360px;
+  background: #0f172a;
+  border: 1px solid rgba(0, 140, 255, 0.35);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  display: flex; justify-content: space-between; align-items: center;
+  cursor: move; touch-action: none; user-select: none;
+  background: #0b1220;
+  padding: 4px 8px 4px 12px;
+  color: #e2e8f0;
+  border-bottom: 1px solid rgba(0, 140, 255, 0.2);
+  font-size: 0.85rem;
+}
+.title b { font-weight: 600; }
+.win-controls { display: flex; gap: 4px; }
+.win-controls button {
+  background: none; border: none; color: #e2e8f0;
+  width: 24px; height: 24px; border-radius: 4px;
+  cursor: pointer; font-size: 0.9rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.win-controls button:hover { background: rgba(0, 140, 255, 0.25); }
+
+.body {
+  flex: 1;
+  overflow: auto;
+  padding: 12px;
+  background: #0f172a;
+  color: #cbd5e1;
+}
+
+.toolbar { display: flex; gap: 6px; margin-bottom: 8px; }
+.toolbar button {
+  background: rgba(0, 140, 255, 0.12);
+  border: 1px solid rgba(0, 140, 255, 0.3);
+  color: #e2e8f0;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.toolbar button:hover { background: rgba(0, 140, 255, 0.3); }
+
+#path {
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: #008CFF;
+  margin-bottom: 8px;
+}
+
+#term {
+  background: #050912;
+  color: #d9ecea;
+  font: 14px/1.6 ui-monospace, monospace;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+#line { display: flex; gap: 8px; color: #008CFF; }
+#cmd {
+  flex: 1; min-width: 0;
+  background: none; border: 0;
+  color: #d9ecea; font: inherit; outline: none;
+}
+
+.files { display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; }
+.files button {
+  background: rgba(0, 140, 255, 0.12);
+  border: 1px solid rgba(0, 140, 255, 0.3);
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.files button:hover { background: rgba(0, 140, 255, 0.3); }
+
+#ed {
+  width: 100%; height: 100%;
+  resize: none; border: 0;
+  background: #0f172a; color: #e2e8f0;
+  font: 14px/1.6 ui-monospace, monospace;
+  outline: none;
+}
+
+/* Taskbar */
+#tasks {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 40px;
+  display: flex; gap: 6px; padding: 6px 10px;
+  background: rgba(11, 18, 32, 0.95);
+  border-top: 1px solid rgba(0, 140, 255, 0.25);
+  z-index: 30;
+  align-items: center;
+}
+#tasks button {
+  background: rgba(0, 140, 255, 0.15);
+  border: 1px solid rgba(0, 140, 255, 0.3);
+  color: #e2e8f0;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+#tasks button:hover { background: rgba(0, 140, 255, 0.35); }
+#taskMenu {
+  background: transparent;
+  border: none;
+  color: #e2e8f0;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 0 6px;
+}
+#clock {
+  margin-left: auto;
+  color: #94a3b8;
+  font-size: 0.78rem;
+  font-family: monospace;
+}
+
+[hidden] { display: none !important; }
+
+@media (max-width: 768px) {
+  .win { width: calc(100% - 100px); height: 300px; }
+  .dock button { width: 70px; font-size: 0.65rem; }
+  .dock span { font-size: 1.2rem; }
+  .os-topbar { font-size: 0.7rem; }
+}

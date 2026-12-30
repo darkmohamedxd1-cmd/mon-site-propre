@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Sandbox — Ilyas Elarj</title>
+  <title>Sandbox Linux Pro — Ilyas Elarj</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="sandbox-page">
   <nav>
     <div class="nav-inner">
       <a href="index.html" class="logo"><span class="logo-dot"></span> Ilyas Elarj</a>
@@ -17,7 +17,6 @@
         <a href="projects.html">Projets & Labs</a>
         <a href="technologies.html">Technologies</a>
         <a href="sandbox.html" class="active">Sandbox</a>
-        <a href="fun-zone/index.html">Fun Zone</a>
         <a href="contact.html">Contact</a>
       </div>
       <button id="themeToggle" class="nav-cta" style="background:var(--surface);color:var(--text);border:1px solid var(--border);">🌓</button>
@@ -25,23 +24,34 @@
     </div>
   </nav>
 
-  <section class="sandbox-section">
-    <div class="container">
-      <div class="section-title">
-        <h2>Sandbox <span class="grad">Linux Pro</span></h2>
-        <p>Mini OS simulé : terminal avancé, fichiers, éditeur, réglages, fenêtres déplaçables.</p>
+  <!-- SANDBOX PLEIN ÉCRAN -->
+  <section class="sandbox-full">
+    <div class="os-full" id="os">
+
+      <!-- TOP BAR -->
+      <div class="os-topbar">
+        <div class="os-brand">
+          <span class="os-dot"></span>
+          <span>WebLinux</span>
+        </div>
+        <div class="os-top-actions">
+          <span id="osClock">--:--</span>
+          <button id="osFullscreen" title="Plein écran">⛶</button>
+        </div>
       </div>
 
-      <div class="os" id="os">
-        <div class="dock">
-          <button data-w="wf"><span>📁</span>Fichiers</button>
-          <button data-w="wt"><span>💻</span>Terminal</button>
-          <button data-w="we"><span>📝</span>Éditeur</button>
-          <button data-w="wr"><span>⚙️</span>Réglages</button>
-        </div>
+      <!-- DOCK LEFT -->
+      <div class="dock">
+        <button data-w="wf"><span>📁</span>Fichiers</button>
+        <button data-w="wt"><span>💻</span>Terminal</button>
+        <button data-w="we"><span>📝</span>Éditeur</button>
+        <button data-w="wr"><span>⚙️</span>Réglages</button>
+      </div>
 
-        <!-- Fichiers -->
-        <div class="win" id="wf" style="left:104px;top:16px" hidden>
+      <!-- DESKTOP -->
+      <div class="desktop" id="desktop">
+
+        <div class="win" id="wf" style="left:120px;top:40px" hidden>
           <div class="title">
             <b>Fichiers</b>
             <div class="win-controls">
@@ -61,8 +71,7 @@
           </div>
         </div>
 
-        <!-- Terminal -->
-        <div class="win" id="wt" style="left:40px;top:120px" hidden>
+        <div class="win" id="wt" style="left:60px;top:140px" hidden>
           <div class="title">
             <b>Terminal</b>
             <div class="win-controls">
@@ -72,14 +81,16 @@
             </div>
           </div>
           <div class="body" id="term">
-            <div id="out">Bienvenue dans WebLinux. Tapez "help" pour la liste des commandes.
+            <div id="out">Bienvenue dans WebLinux. Tapez "help".
 </div>
-            <label id="line"><span id="ps"></span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Commande"></label>
+            <label id="line">
+              <span id="ps"></span>
+              <input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Commande">
+            </label>
           </div>
         </div>
 
-        <!-- Éditeur -->
-        <div class="win" id="we" style="left:150px;top:70px" hidden>
+        <div class="win" id="we" style="left:180px;top:90px" hidden>
           <div class="title">
             <b>Éditeur</b>
             <div class="win-controls">
@@ -89,13 +100,11 @@
             </div>
           </div>
           <div class="body">
-            <textarea id="ed" aria-label="Texte du fichier" placeholder="Ouvrez un fichier depuis Fichiers"></textarea>
-            <div class="editor-status">Sauvegarde automatique dans localStorage</div>
+            <textarea id="ed" placeholder="Ouvrez un fichier depuis Fichiers"></textarea>
           </div>
         </div>
 
-        <!-- Réglages -->
-        <div class="win" id="wr" style="left:200px;top:100px" hidden>
+        <div class="win" id="wr" style="left:240px;top:120px" hidden>
           <div class="title">
             <b>Réglages</b>
             <div class="win-controls">
@@ -112,27 +121,24 @@
           </div>
         </div>
 
-        <div id="tasks"></div>
       </div>
+
+      <!-- TASKBAR -->
+      <div id="tasks">
+        <button id="taskMenu" title="Menu">☰</button>
+      </div>
+
     </div>
   </section>
-
-  <footer>
-    <p>© 2026 Ilyas Elarj — Marrakech ·
-      <a href="mailto:elarjilyass197@gmail.com">Email</a> ·
-      <a href="https://www.linkedin.com/in/ilyas-elarj" target="_blank" rel="noopener">LinkedIn</a>
-    </p>
-  </footer>
 
   <script src="js/main.js"></script>
   <script>
     /* =========================================================
-       SANDBOX LINUX PRO
+       SANDBOX LINUX PRO — plein écran
        ========================================================= */
     const $ = id => document.getElementById(id);
     const dir = o => Object.assign(Object.create(null), o);
 
-    // FS initial + localStorage
     const defaultFS = dir({
       home: dir({
         "lisezmoi.txt": "Bienvenue dans WebLinux — simulation navigateur.",
@@ -150,9 +156,7 @@
     try {
       const saved = localStorage.getItem("webos_fs");
       root = saved ? JSON.parse(saved) : defaultFS;
-    } catch {
-      root = defaultFS;
-    }
+    } catch { root = defaultFS; }
     if (!root.home) root = defaultFS;
 
     function saveFS() {
@@ -189,7 +193,7 @@
     }
 
     const cmds = {
-      help: () => "ls  cd  pwd  cat  mkdir  touch  echo  rm  mv  cp  tree  find  whoami  uname  date  df  uptime  ifconfig  ip  ping  nslookup  ssh  neofetch  clear  write  append",
+      help: () => "ls  cd  pwd  cat  mkdir  touch  echo  rm  mv  cp  tree  find  whoami  uname  date  df  uptime  ifconfig  ip  ping  nslookup  ssh  neofetch  clear",
       pwd,
       whoami: () => "ilyas",
       uname: () => "WebLinux 1.0 (simulation)",
@@ -226,14 +230,8 @@
         if (get(parts(p)) === undefined) return put(p, "") || "Fichier créé";
       },
       rm: p => rm(p) || "Supprimé",
-      mv: p => {
-        if (!p) return "Usage : mv source destination";
-        return "Simulation : mv " + p;
-      },
-      cp: p => {
-        if (!p) return "Usage : cp source destination";
-        return "Simulation : cp " + p;
-      },
+      mv: p => p ? "Simulation : mv " + p : "Usage : mv source destination",
+      cp: p => p ? "Simulation : cp " + p : "Usage : cp source destination",
       tree: p => {
         const base = p ? parts(p) : cwd;
         const n = get(base);
@@ -254,16 +252,13 @@
         (function walk(obj, path) {
           for (const k in obj) {
             const full = path + "/" + k;
-            if (p && k.includes(p)) results.push(full);
-            else if (!p) results.push(full);
+            if (!p || k.includes(p)) results.push(full);
             if (isDir(obj[k])) walk(obj[k], full);
           }
         })(root, "");
         return results.join("\n") || "Aucun résultat";
       },
-      echo: p => p ? p : "",
-      write: p => p ? "Utilisez : echo texte > fichier" : "Usage : write <fichier>",
-      append: p => p ? "Utilisez : echo texte >> fichier" : "Usage : append <fichier>"
+      echo: p => p || ""
     };
 
     function run(line) {
@@ -295,7 +290,6 @@
         i.value = hist[h] || "";
       } else if (e.key === "Tab") {
         e.preventDefault();
-        // autocomplétion simple
         const v = i.value;
         const list = Object.keys(get(cwd) || {});
         const match = list.find(k => k.startsWith(v));
@@ -303,10 +297,9 @@
       }
     };
 
-    function btn(text, fn, cls = "") {
+    function btn(text, fn) {
       const b = document.createElement("button");
       b.textContent = text; b.onclick = fn;
-      if (cls) b.className = cls;
       $("list").append(b);
     }
     function files() {
@@ -327,8 +320,14 @@
       if (id === "wt") prompt_();
       tasks();
     }
+
     function tasks() {
-      const t = $("tasks"); t.textContent = "";
+      const t = $("tasks"); 
+      // garde le bouton menu
+      const menu = $("taskMenu");
+      t.innerHTML = "";
+      if (menu) t.append(menu);
+
       document.querySelectorAll(".win").forEach(w => {
         if (w.hidden) return;
         const b = document.createElement("button");
@@ -336,10 +335,19 @@
         b.onclick = () => front(w);
         t.append(b);
       });
+
       const c = document.createElement("span");
       c.id = "clock"; t.append(c); tick();
     }
-    function tick() { $("clock").textContent = new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }); }
+
+    function tick() {
+      const now = new Date();
+      const s = now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+      const topClock = $("osClock");
+      if (topClock) topClock.textContent = s;
+      const c = $("clock");
+      if (c) c.textContent = s;
+    }
 
     document.querySelectorAll("[data-w]").forEach(b => b.onclick = () => open_(b.dataset.w));
 
@@ -347,6 +355,7 @@
       const bar = w.querySelector(".title");
       const [minB, maxB, xB] = bar.querySelectorAll(".win-controls button");
       w.addEventListener("pointerdown", () => front(w));
+
       xB.onclick = () => { w.hidden = true; tasks(); };
       minB.onclick = () => { w.hidden = true; tasks(); };
       maxB.onclick = () => {
@@ -360,10 +369,11 @@
           w.dataset.l = w.style.left; w.dataset.t = w.style.top;
           w.style.left = "8px"; w.style.top = "8px";
           w.style.width = "calc(100% - 16px)";
-          w.style.height = "calc(100% - 48px)";
+          w.style.height = "calc(100% - 80px)";
           w.dataset.maximized = "1";
         }
       };
+
       bar.onpointerdown = e => {
         if (e.target.closest(".win-controls")) return;
         const dx = e.clientX - w.offsetLeft, dy = e.clientY - w.offsetTop, d = w.parentNode;
@@ -388,7 +398,7 @@
     };
     $("btnDelete").onclick = () => {
       const name = prompt("Nom du fichier à supprimer ?");
-      if (name) { const r = rm(name); files(); saveFS(); }
+      if (name) { rm(name); files(); saveFS(); }
     };
     $("btnResetFS").onclick = () => {
       if (confirm("Réinitialiser tous les fichiers ?")) {
@@ -397,8 +407,21 @@
       }
     };
 
+    // Plein écran
+    $("osFullscreen").onclick = () => {
+      const el = $("os");
+      if (!document.fullscreenElement) el.requestFullscreen && el.requestFullscreen();
+      else document.exitFullscreen && document.exitFullscreen();
+    };
+
+    // Menu taskbar
+    $("taskMenu").onclick = () => {
+      open_("wf");
+    };
+
     open_("wf");
     setInterval(tick, 10000);
+    tick();
   </script>
 </body>
 </html>
