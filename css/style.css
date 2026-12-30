@@ -1243,3 +1243,53 @@ footer a { color: var(--accent); }
   .dock button { width: auto; font-size: 0.7rem; }
   .win { width: calc(100% - 16px); height: 300px; }
 }
+
+
+.fz-count {
+  font-size: 0.72rem;
+  color: var(--fz-muted);
+  margin-left: 0.4rem;
+  padding: 2px 6px;
+  border: 1px solid var(--fz-border);
+  border-radius: 999px;
+}
+.fz-tag {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.72rem;
+  color: var(--fz-cyan);
+  border: 1px solid var(--fz-border);
+  padding: 2px 6px;
+  border-radius: 999px;
+}
+.fz-big-btn {
+  margin-top: 1rem;
+  width: 100%;
+  max-width: 360px;
+  padding: 1.2rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  border-radius: 14px;
+  border: 2px solid var(--fz-blue);
+  background: rgba(0, 163, 255, 0.15);
+  color: var(--fz-text);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.fz-big-btn:hover {
+  background: var(--fz-blue);
+  color: #02040A;
+  box-shadow: 0 0 28px rgba(0, 163, 255, 0.6);
+}
+.fz-big-btn.ready {
+  background: var(--fz-ok);
+  color: #02040A;
+  border-color: var(--fz-ok);
+  box-shadow: 0 0 30px rgba(0, 255, 136, 0.6);
+  animation: pulseReady 0.6s ease infinite alternate;
+}
+@keyframes pulseReady {
+  from { transform: scale(1); }
+  to { transform: scale(1.04); }
+}

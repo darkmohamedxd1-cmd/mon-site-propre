@@ -1,14 +1,4 @@
 window.FZQuiz = {
-  init(container) {
-    container.innerHTML = `
-      <div class="fz-module">
-        <h2>❓ IT Quiz</h2>
-        <div class="fz-card"><p>Quiz technique avec score (à venir).</p></div>
-      </div>
-    `;
-  }
-};
-window.FZQuiz = {
   questions: [
     { q: 'Que signifie DHCP ?', a: ['Dynamic Host Configuration Protocol', 'Digital Host Control Program', 'Data Hub Configuration'], c: 0 },
     { q: 'Quel port utilise SSH ?', a: ['21', '22', '23'], c: 1 },

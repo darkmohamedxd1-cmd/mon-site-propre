@@ -1,15 +1,4 @@
 window.FZGenerator = {
-  init(container) {
-    container.innerHTML = `
-      <div class="fz-module">
-        <h2>🎲 Random Generator</h2>
-        <div class="fz-card"><p>Faits et astuces aléatoires.</p></div>
-      </div>
-    `;
-  }
-};
-
-window.FZGenerator = {
   facts: [
     'Le premier nom de domaine enregistré est symbolics.com (1985).',
     'TCP/IP a été normalisé en 1983.',
@@ -41,15 +30,107 @@ window.FZGenerator = {
     'Grafana visualise les métriques sous forme de dashboards.',
     'Proxmox VE permet de virtualiser des VMs et des conteneurs LXC.',
     'Docker permet d’isoler des applications dans des conteneurs.',
+    'Le modèle OSI comporte 7 couches : physique, liaison, réseau, transport, session, présentation, application.',
+    'TCP est orienté connexion, UDP ne l’est pas.',
+    'Le protocole BGP est utilisé pour le routage entre AS sur Internet.',
+    'Le TTL d’un paquet IP diminue à chaque routeur traversé.',
+    'Le port 53 est utilisé par DNS.',
+    'Le port 67/68 est utilisé par DHCP.',
+    'Le port 25 est utilisé par SMTP.',
+    'Le port 110 est utilisé par POP3.',
+    'Le port 143 est utilisé par IMAP.',
+    'Le port 3389 est utilisé par RDP.',
+    'Le port 21 est utilisé par FTP (non sécurisé).',
+    'Le port 23 est utilisé par Telnet (non sécurisé).',
+    'Le port 3306 est utilisé par MySQL.',
+    'Le port 5432 est utilisé par PostgreSQL.',
+    'Le port 6379 est utilisé par Redis.',
+    'Le port 27017 est utilisé par MongoDB.',
+    'Le port 161 est utilisé par SNMP.',
+    'Le port 389 est utilisé par LDAP.',
+    'Le port 636 est utilisé par LDAPS.',
+    'Le port 445 est utilisé par SMB.',
+    'Le port 139 est utilisé par NetBIOS.',
+    'Le port 123 est utilisé par NTP.',
+    'Le port 514 est utilisé par Syslog.',
+    'Le port 5060 est utilisé par SIP.',
+    'Le port 5900 est utilisé par VNC.',
+    'Le port 8080 est souvent utilisé par un serveur web alternatif.',
+    'Le port 8443 est souvent utilisé par HTTPS alternatif.',
+    '`chmod 777` donne tous les droits à tout le monde (à éviter).',
+    '`chmod 644` est typique pour un fichier texte.',
+    '`chmod 600` limite l’accès au propriétaire.',
+    '`grep -i` ignore la casse.',
+    '`grep -r` recherche récursivement.',
+    '`sed -i` modifie un fichier en place.',
+    '`awk` est idéal pour traiter des colonnes.',
+    '`cut -d` définit le séparateur.',
+    '`sort -n` trie numériquement.',
+    '`uniq -c` compte les occurrences.',
+    '`find / -name "*.log"` cherche les fichiers .log.',
+    '`tar -czf archive.tar.gz dossier/` crée une archive compressée.',
+    '`tar -xzf archive.tar.gz` extrait une archive.',
+    '`systemctl status ssh` vérifie l’état du service SSH.',
+    '`journalctl -u ssh` affiche les logs du service SSH.',
+    '`crontab -e` ouvre la planification des tâches.',
+    '`df -h` affiche l’espace disque.',
+    '`du -sh` affiche la taille d’un dossier.',
+    '`free -h` affiche la mémoire.',
+    '`top` affiche les processus en temps réel.',
+    '`htop` est une version interactive de top.',
+    '`ps aux` liste tous les processus.',
+    '`kill -9 PID` force l’arrêt.',
+    '`nohup` permet de lancer un processus insensible au logout.',
+    'Active Directory gère utilisateurs, groupes et ordinateurs.',
+    'GPO permet d’appliquer des stratégies aux utilisateurs et machines.',
+    'DNS est essentiel au fonctionnement d’Active Directory.',
+    'DHCP peut être autorisé dans AD.',
+    'FSRM permet de gérer les quotas et filtres de fichiers.',
+    'ADCS fournit des certificats.',
+    'WDS déploie des images Windows via le réseau.',
+    'PowerShell permet d’automatiser les tâches Windows.',
+    'RDP utilise le port 3389.',
+    'Windows Server propose Hyper-V pour la virtualisation.',
+    'HTTPS utilise TLS pour chiffrer les échanges.',
+    'Un VPN crée un tunnel chiffré.',
+    'WireGuard est un VPN moderne et rapide.',
+    'OpenVPN est très répandu.',
+    'Un pare-feu peut filtrer par port, IP ou protocole.',
+    'Fail2ban bloque les tentatives de connexion répétées.',
+    'Un IDS détecte les intrusions, un IPS les bloque.',
+    'Snort et Suricata sont des IDS/IPS open source.',
+    'Nmap sert à découvrir des hôtes et services.',
+    'Kali Linux est orienté tests de sécurité.',
+    'Metasploit est un framework de test d’intrusion.',
+    'Burp Suite analyse les applications web.',
+    'Wireshark capture et analyse les paquets.',
+    'Un hash n’est pas un chiffrement (SHA256 ≠ AES).',
+    'Le hachage est irréversible.',
+    'MFA ajoute une couche de sécurité.',
+    'Proxmox VE supporte VMs (KVM) et conteneurs (LXC).',
+    'VMware ESXi est un hyperviseur type 1.',
+    'VirtualBox est un hyperviseur type 2.',
+    'Docker isole des applications via des conteneurs.',
+    'Kubernetes orchestre des conteneurs.',
+    'Un snapshot permet de revenir à un état antérieur.',
+    'AWS propose EC2 (VMs) et S3 (stockage objet).',
+    'Azure propose des VMs et réseaux virtuels.',
+    'Google Cloud propose Compute Engine et GKE.',
+    'Cloudflare Workers exécute du code à la périphérie.',
+    'Zabbix supervise serveurs, services et réseau.',
+    'Grafana visualise les métriques.',
+    'Prometheus collecte des métriques via HTTP.',
+    'Netdata offre un monitoring temps réel.',
+    'Nagios est un outil classique de supervision.',
   ],
 
   init(container) {
     container.innerHTML = `
       <div class="fz-module">
-        <h2>🎲 Random Generator <span class="fz-count">${this.facts.length} anecdotes</span></h2>
-        <div class="fz-card">
-          <p id="factOut">Cliquez pour découvrir une anecdote IT.</p>
-          <button class="fz-btn" onclick="FZGenerator.next()">Nouvelle anecdote</button>
+        <h2>🎲 Random Generator <span class="fz-count">${this.facts.length} faits IT</span></h2>
+        <div class="fz-card" style="text-align:center; padding:2rem;">
+          <p id="factOut" style="font-size:1.05rem; min-height:60px;">Cliquez pour découvrir un fait IT.</p>
+          <button class="fz-btn" style="margin-top:1rem; font-size:1rem;" onclick="FZGenerator.next()">🎲 Nouveau fait IT</button>
         </div>
       </div>
     `;
