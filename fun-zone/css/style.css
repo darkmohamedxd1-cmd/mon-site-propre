@@ -205,3 +205,12 @@ body.fun-zone {
 }
 .fz-result.ok { color: var(--fz-ok); }
 .fz-result.err { color: var(--fz-danger); }
+
+.fz-count {
+  font-size: 0.72rem;
+  color: var(--fz-muted);
+  margin-left: 0.4rem;
+  padding: 2px 6px;
+  border: 1px solid var(--fz-border);
+  border-radius: 999px;
+}
