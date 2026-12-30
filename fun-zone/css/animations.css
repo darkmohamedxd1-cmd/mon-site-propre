@@ -1,0 +1,24 @@
+@keyframes dotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .6; transform: scale(.85); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes glitch {
+  0%   { clip-path: inset(0 0 0 0); transform: translate(0); }
+  20%  { clip-path: inset(20% 0 60% 0); transform: translate(-2px, 2px); }
+  40%  { clip-path: inset(50% 0 20% 0); transform: translate(2px, -2px); }
+  60%  { clip-path: inset(10% 0 80% 0); transform: translate(-1px, 1px); }
+  80%  { clip-path: inset(70% 0 5% 0); transform: translate(1px, -1px); }
+  100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+}
+.glitch { position: relative; display: inline-block; color: var(--fz-blue); }
+.glitch::before, .glitch::after {
+  content: attr(data-text);
+  position: absolute; left: 0; top: 0;
+  color: var(--fz-cyan); opacity: .65; pointer-events: none;
+}
+.glitch::before { animation: glitch 3s infinite linear alternate-reverse; }
+.glitch::after  { animation: glitch 2.4s infinite linear alternate; color: var(--fz-danger); opacity: .35; }
